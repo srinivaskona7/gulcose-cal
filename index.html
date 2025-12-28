@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Glucose Tracking Application - Monitor blood sugar levels with ease">
+    <title>Glucose Tracker - Multi Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Profile Selection Screen -->
+    <div class="profile-screen" id="profileScreen">
+        <div class="bg-animation">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+
+        <div class="profile-container glass-card">
+            <div class="profile-header">
+                <div class="profile-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                    </svg>
+                </div>
+                <h1>Glucose Tracker</h1>
+                <p>Select or create a profile to get started</p>
+            </div>
+
+            <!-- Existing Profiles -->
+            <div class="profiles-list" id="profilesList">
+                <!-- Dynamically generated -->
+            </div>
+
+            <!-- Create New Profile -->
+            <div class="create-profile">
+                <h3>Create New Profile</h3>
+                <div class="create-profile-form">
+                    <input type="text" id="newProfileName" class="profile-input"
+                        placeholder="Enter name (e.g., Naga Lakshmi)">
+                    <button class="create-btn" id="createProfileBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>
+                        Create
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div class="app-container" id="appContainer" style="display: none;">
+        <!-- Animated Background -->
+        <div class="bg-animation">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <button class="home-btn" id="homeBtn" title="Switch Profile">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9,22 9,12 15,12 15,22" />
+                    </svg>
+                </button>
+                <div class="logo-text">
+                    <h1 id="currentProfileName">Profile Name</h1>
+                    <span>Glucose Tracker</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" id="exportBtn" title="Export Data">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7,10 12,15 17,10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                </button>
+                <button class="btn-icon" id="themeToggle" title="Toggle Theme">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5" />
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel - Calendar & Input -->
+            <section class="panel input-panel glass-card">
+                <div class="panel-header">
+                    <h2>Add Reading</h2>
+                    <div class="panel-badge">
+                        <span class="pulse-dot"></span>
+                        <span>Live</span>
+                    </div>
+                </div>
+
+                <!-- Calendar -->
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button class="calendar-nav" id="prevMonth">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="15,18 9,12 15,6" />
+                            </svg>
+                        </button>
+                        <h3 id="currentMonth">December 2024</h3>
+                        <button class="calendar-nav" id="nextMonth">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9,18 15,12 9,6" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="calendar-weekdays">
+                        <span>Sun</span>
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                    </div>
+                    <div class="calendar-days" id="calendarDays"></div>
+                </div>
+
+                <!-- Time Selector -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12,6 12,12 16,14" />
+                        </svg>
+                        Time of Reading (Choose time)
+                    </label>
+                    <div class="time-input-wrapper">
+                        <input type="time" id="readingTime" class="time-input" placeholder="Select time">
+                    </div>
+                </div>
+
+                <!-- Time Period Selector -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5" />
+                            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2" />
+                        </svg>
+                        Time Period
+                    </label>
+                    <div class="period-selector">
+                        <button class="period-btn" data-period="morning">
+                            <span class="period-icon">🌅</span>
+                            <span>Morning</span>
+                        </button>
+                        <button class="period-btn" data-period="afternoon">
+                            <span class="period-icon">☀️</span>
+                            <span>Afternoon</span>
+                        </button>
+                        <button class="period-btn" data-period="evening">
+                            <span class="period-icon">🌙</span>
+                            <span>Evening</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Glucose Input -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                        </svg>
+                        Glucose Level (mg/dL)
+                    </label>
+                    <div class="glucose-input-wrapper">
+                        <input type="number" id="glucoseLevel" class="glucose-input" placeholder="Enter reading" min="0"
+                            max="600">
+                        <span class="glucose-unit">mg/dL</span>
+                    </div>
+                    <div class="glucose-range-indicator" id="glucoseIndicator">
+                        <span class="range-label">Normal Range: 70-140 mg/dL</span>
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div class="form-group">
+                    <label class="form-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14,2 14,8 20,8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                        </svg>
+                        Notes (Optional)
+                    </label>
+                    <textarea id="notes" class="notes-input" placeholder="Add any notes..."></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button class="submit-btn" id="submitReading">
+                    <span class="btn-content">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>
+                        Save Reading
+                    </span>
+                    <span class="btn-glow"></span>
+                </button>
+            </section>
+
+            <!-- Right Panel - Data Display -->
+            <section class="panel data-panel">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon morning-icon">🌅</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Morning Avg</span>
+                            <span class="stat-value" id="morningAvg">--</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon afternoon-icon">☀️</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Afternoon Avg</span>
+                            <span class="stat-value" id="afternoonAvg">--</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon evening-icon">🌙</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Evening Avg</span>
+                            <span class="stat-value" id="eveningAvg">--</span>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card total-card">
+                        <div class="stat-icon total-icon">📊</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Readings</span>
+                            <span class="stat-value" id="totalReadings">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Readings Table -->
+                <div class="readings-table glass-card">
+                    <div class="panel-header">
+                        <h2>Recent Readings</h2>
+                        <div class="filter-group">
+                            <select id="filterPeriod" class="filter-select">
+                                <option value="all">All Periods</option>
+                                <option value="morning">Morning</option>
+                                <option value="afternoon">Afternoon</option>
+                                <option value="evening">Evening</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Period</th>
+                                    <th>Glucose</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="readingsBody">
+                                <!-- Dynamically generated -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">📋</div>
+                        <h3>No Readings Yet</h3>
+                        <p>Start tracking your glucose levels by adding your first reading</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast">
+            <div class="toast-icon"></div>
+            <span class="toast-message"></span>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div class="modal-overlay" id="deleteModal">
+            <div class="modal glass-card">
+                <div class="modal-icon">⚠️</div>
+                <h3>Delete Reading?</h3>
+                <p>This action cannot be undone.</p>
+                <div class="modal-actions">
+                    <button class="btn-secondary" id="cancelDelete">Cancel</button>
+                    <button class="btn-danger" id="confirmDelete">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Profile Modal -->
+    <div class="modal-overlay" id="deleteProfileModal">
+        <div class="modal glass-card">
+            <div class="modal-icon">⚠️</div>
+            <h3>Delete Profile?</h3>
+            <p>All readings for this profile will be permanently deleted.</p>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelProfileDelete">Cancel</button>
+                <button class="btn-danger" id="confirmProfileDelete">Delete Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
